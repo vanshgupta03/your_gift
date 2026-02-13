@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Red Rose Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+.falling{
+  position:fixed;
+  top:-50px;
+  pointer-events:none;
+  animation:fall linear forwards;
+  z-index:0;
+}
+
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#670043,#ff00d0);
+  color:white;
+  overflow:hidden;
+  text-align:center;
+}
+
+.screen{
+  display:none;
+  height:100vh;
+  width:100vw;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+.active{display:flex;}
+
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border-radius:40px;
+  border:none;
+  background:#ff2d55;
+  color:white;
+  cursor:pointer;
+  margin-top:25px;
+  box-shadow:0 0 25px rgba(255,45,85,0.8);
+  transition:.3s;
+}
+
+button:hover{transform:scale(1.1);}
+
+input{
+  padding:12px;
+  border-radius:30px;
+  border:none;
+  font-size:18px;
+  text-align:center;
+}
+
+.photo-box{
+  display:flex;
+  gap:40px;
+  justify-content:center;
+  align-items:center;
+  margin-top:30px;
+  position:relative;
+  width:100%;
+  height:300px;
+}
+
+.photo{
+  width:160px;
+  height:200px;
+  object-fit:cover;
+  border-radius:20px;
+  opacity:0;
+  transform:scale(0.8);
+  transition:all 1s ease;
+  position:relative;
+  z-index:2;
+}
+
+.photo.show{
+  opacity:1;
+  transform:scale(1);
+  box-shadow:0 0 30px #ff4d6d;
+}
+
+.neon-heart{
+  position:absolute;
+  width:600px;
+  height:460px;
+  opacity:0;
+  transform:scale(0.5);
+  transition:all 1s ease;
+  z-index:1;
+}
+
+.neon-heart:before,
+.neon-heart:after{
+  content:"";
+  position:absolute;
+  width:150px;
+  height:230px;
+  border:6px solid #ff1a75;
+  border-bottom:none;
+  border-radius:150px 150px 0 0;
+  box-shadow:
+    0 0 20px #ff1a75,
+    0 0 40px #ff0066,
+    0 0 80px #ff4d6d;
+}
+
+.neon-heart:before{
+  left:150px;
+  transform:rotate(-45deg);
+  transform-origin:left bottom;
+}
+
+.neon-heart:after{
+  left:0;
+  transform:rotate(45deg);
+  transform-origin:right bottom;
+}
+
+.neon-heart.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+.photo.inside{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:2;
+}
+
+#herPhoto.inside{ left:40%; }
+#myPhoto.inside{ left:50%; }
+
+.ring{
+  width:200px;
+  margin-top:20px;
+  animation:ringGlow 2s infinite alternate;
+}
+
+@keyframes ringGlow{
+  from{filter:drop-shadow(0 0 10px gold);}
+  to{filter:drop-shadow(0 0 50px gold);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC FILES -->
+<audio id="bgMusic" loop>
+  <source src="love.mpeg" type="audio/mpeg">
+</audio>
+
+<audio id="happyMusic" loop>
+  <source src="happy.mpeg" type="audio/mpeg">
+</audio>
+
+<audio id="cryMusic" loop>
+  <source src="cry.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+<h1>🔐 Enter Secret Name</h1>
+<input id="pass" placeholder="Password">
+<button onclick="startMusicAndUnlock()">Unlock ❤️</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+<h2>I am all yours… ❤️</h2>
+<p style="max-width:600px;font-size:18px;">
+My sweet heart 💕 I love you forever,<br>
+every heartbeat is for you.
+</p>
+<button onclick="revealPhotos()">Reveal Us 💖</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+<h2>Our Love 💑</h2>
+
+<div class="photo-box">
+<div id="bigHeart" class="neon-heart"></div>
+<img src="my love.jpeg" id="herPhoto" class="photo">
+<img src="my photo.jpeg" id="myPhoto" class="photo">
+</div>
+
+<button onclick="bringTogether()">Bring Us Together 💞</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+<h1>Will You Be My Life Partner? 💍</h1>
+<img src="ring.jpg" class="ring">
+<div>
+<button onclick="yesClicked()">YES ❤️</button>
+<button id="noBtn">NO 😢</button>
+</div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="screen5">
+<h1>❤️ SHE SAID YES ❤️<be></be>
+  I love you soo much meri  jaaannnn 😙😙😙😙😙💏💕❤️💏,<br>
+  meri zindagi ki sabse kimti  tohfa  ho tum 🫣🫣🫣 <br>
+  meri jaan sirf ajj nahi hamesha ke liye tumara hu ❤️❤️❤️<br>
+  or hamesha tumhara sath chahiye<br>
+  love you meri sweetheart ❤️❤️ meri  bacchi  ho tum 😘😘😘 <br>
+  <br>
+  uuuuuuuuuuummmmmmmmmmaaaaaaahhhhhhhhhhhhhh 💏💏💏😙😙😙😙😘😘💕💕💕
+</h1>
+</div>
+
+<!-- SCREEN 6 -->
+<div class="screen" id="screen6">
+<h1>😭 My Heart Is Crying
+  rula diya na bacche ko 😢😢😢😢😢😢<br>
+  badal gyi hai 😕☹️☹️😭😭😭😭<br></be>
+</h1>
+</div>
+
+<script>
+
+const bgMusic=document.getElementById("bgMusic");
+const happyMusic=document.getElementById("happyMusic");
+const cryMusic=document.getElementById("cryMusic");
+const noBtn=document.getElementById("noBtn");
+
+/* MUSIC FADE FUNCTION */
+function fadeMusic(fromMusic,toMusic){
+
+let fadeOut=setInterval(()=>{
+
+if(fromMusic.volume>0.05){
+
+fromMusic.volume-=0.05;
+
+}else{
+
+clearInterval(fadeOut);
+
+fromMusic.pause();
+fromMusic.currentTime=0;
+
+toMusic.volume=0;
+toMusic.play();
+
+let fadeIn=setInterval(()=>{
+
+if(toMusic.volume<0.95){
+
+toMusic.volume+=0.05;
+
+}else{
+
+clearInterval(fadeIn);
+
+}
+
+},200);
+
+}
+
+},200);
+
+}
+
+/* RAIN */
+const romanticItems=["❤️","💖","💘","💝","💕","🌹","🌺","🌸","🌷","❣️","💗","💓"];
+
+function createRomanticRain(){
+
+const item=document.createElement("div");
+
+item.className="falling";
+
+item.innerText=romanticItems[Math.floor(Math.random()*romanticItems.length)];
+
+item.style.left=Math.random()*100+"vw";
+
+item.style.fontSize=(15+Math.random()*30)+"px";
+
+item.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(item);
+
+setTimeout(()=>item.remove(),9000);
+
+}
+
+setInterval(createRomanticRain,400);
+
+/* FUNCTIONS */
+
+function startMusicAndUnlock(){
+
+const password=document.getElementById("pass").value;
+
+if(password==="Yamini"){
+
+bgMusic.volume=1;
+bgMusic.play();
+
+nextScreen(2);
+
+}else{
+
+alert("Wrong password 💔");
+
+}
+
+}
+
+function revealPhotos(){
+
+nextScreen(3);
+
+setTimeout(()=>{
+
+herPhoto.classList.add("show");
+myPhoto.classList.add("show");
+
+},300);
+
+}
+
+function bringTogether(){
+
+bigHeart.classList.add("show");
+
+setTimeout(()=>{
+
+herPhoto.classList.add("inside");
+myPhoto.classList.add("inside");
+
+},800);
+
+setTimeout(()=>nextScreen(4),3500);
+
+}
+
+function nextScreen(n){
+
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+
+document.getElementById('screen'+n).classList.add('active');
+
+}
+
+/* YES BUTTON */
+function yesClicked(){
+
+fadeMusic(bgMusic,happyMusic);
+
+nextScreen(5);
+
+}
+
+/* NO BUTTON animation unchanged */
+noBtn.addEventListener("mouseover",()=>{
+
+noBtn.style.position="relative";
+
+noBtn.style.left=Math.random()*200-100+"px";
+
+noBtn.style.top=Math.random()*200-100+"px";
+
+});
+
+noBtn.addEventListener("click",()=>{
+
+fadeMusic(bgMusic,cryMusic);
+
+nextScreen(6);
+
+});
+
+</script>
+
+</body>
+</html>
